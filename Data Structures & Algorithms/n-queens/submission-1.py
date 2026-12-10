@@ -1,0 +1,45 @@
+class Solution:
+    def solveNQueens(self, n: int) -> List[List[str]]:
+        
+        # I will create a matric first
+        grid = [["."]* n for i in range(n)]
+        # Okay got a nice grid
+        print(grid)
+
+        # You will have set to ensure that your cols, posdiag negdiag is not used. 
+        cols = set()
+        posDiag = set()
+        negDiag = set()
+
+        res = []
+
+        def backtrack(r): # we are parsing through the rows for this yah!!!
+            if r == n: # means we have reached the bttom then we return 
+                copy = [ "".join(row) for row in grid]
+                res.append(copy)
+                return 
+
+            # Then we go through the list
+            for c in range(n):
+                if c in cols or ( r + c) in posDiag or (r - c) in negDiag:
+                    continue
+
+                # Here will appebd def dfs then popo
+                # Meaing we place the queneen here
+                grid[r][c] = "Q"
+                cols.add(c)
+                posDiag.add(r + c )
+                negDiag.add(r - c)
+
+                backtrack(r + 1)
+                
+                # If we backtrack revert backl
+                grid[r][c] = "."
+                cols.remove(c)
+                posDiag.remove(r + c )
+                negDiag.remove(r - c)
+
+        backtrack(0)
+        return res
+
+
